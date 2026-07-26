@@ -1,0 +1,19 @@
+{
+  "user_id": "user-123",
+  "session_id": "session-456",
+  "turn_id": "turn-3",
+  "timestamp": "2026-07-26T10:15:12Z",
+  "sample_rate_hz": 256,
+  "eeg": {
+    "timestamped_samples": [
+      {
+        "timestamp_seconds": 0.0,
+        "channels": {"TP9": 0.12, "AF7": 0.09, "AF8": 0.1, "TP10": 0.11}
+      },
+      {
+        "timestamp_seconds": 0.00390625,
+        "channels": {"TP9": 0.18, "AF7": 0.15, "AF8": 0.16, "TP10": 0.17}
+      }
+    ]
+  }
+}
