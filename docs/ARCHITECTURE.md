@@ -29,6 +29,22 @@ flowchart LR
 
 The CLI is not part of the production HTTP request path.
 
+An Android acquisition prototype lives under `android/`. It owns BLE device
+access and a bounded realtime display buffer. It does not move Bluetooth
+ownership into this FastAPI process or change the production API boundary.
+
+The optional `app/live.py` local monitor is a second manual-test adapter. It
+owns one BrainFlow session per browser WebSocket, sends short sample chunks for
+an in-browser rolling plot, and computes a two-second normalized preview once
+per second through the shared preprocessing pipeline. It runs as the separate
+`theracomai-eeg-live` process on loopback by default; `app/main.py` never owns
+the device. Samples stay in bounded process/browser memory and are not saved.
+Completed guided tests are the exception: the local monitor writes derived
+stage averages to JSON and all BrainFlow preset rows to a separate compressed
+raw JSON file under the participant/session/trial hierarchy in `captures/`.
+Capture begins only when the user
+starts a guided trial; the production service remains unaffected.
+
 ## 2. Runtime components
 
 ```mermaid
@@ -42,6 +58,7 @@ flowchart TD
     Config[app/config.py<br/>Environment settings]
     Repo[app/repositories.py<br/>Thread-safe in-memory state]
     Muse[app/muse.py<br/>Optional manual BrainFlow adapter]
+    Live[app/live.py<br/>Optional local live monitor]
 
     API --> Service
     API --> Repo
@@ -54,6 +71,8 @@ flowchart TD
     Pre --> Config
     Muse --> Pre
     Muse --> Features
+    Live --> Pre
+    Live --> Features
 ```
 
 `app/main.py` may translate HTTP input and errors but must not acquire signal

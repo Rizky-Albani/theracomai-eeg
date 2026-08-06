@@ -13,6 +13,9 @@ Read them before editing the service.
 | [`EEG_PIPELINE.md`](EEG_PIPELINE.md) | Exact preprocessing, feature, comparison, and heuristic calculations |
 | [`MANUAL_DEVICE_TEST.md`](MANUAL_DEVICE_TEST.md) | Direct Muse S and synthetic-board test procedure |
 | [`DEVELOPMENT.md`](DEVELOPMENT.md) | Local setup, configuration, testing, and change workflow |
+| [`LABORATORY.md`](LABORATORY.md) | Local storage hierarchy, integrity, quality, API, and migration |
+| [`PROTOCOLS.md`](PROTOCOLS.md) | Machine-readable experimental protocols and extension rules |
+| [`REPROCESSING.md`](REPROCESSING.md) | Immutable raw replay and processing-run workflow |
 
 The root [`README.md`](../README.md) remains the short run guide.
 [`AGENTS.md`](../AGENTS.md) is the mandatory AI entry point.

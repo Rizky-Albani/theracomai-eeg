@@ -13,10 +13,19 @@ app/
   comparison.py      Baseline deviation and proxy calculations
   services.py        Baseline, turn, and session use cases
   muse.py            Optional direct-device manual test CLI
+  live.py            Optional local browser and WebSocket device monitor
+  trials.py          Local guided-trial summary and compressed raw persistence
+  laboratory.py      Versioned lab schemas, integrity, checksums, atomic files
+  protocols.py       Validated built-in experiment definitions
+  lab_processing.py  Detailed research windows, quality, artifacts, AI summary
+  reprocess.py       Immutable raw replay CLI
+  state.py           Acquisition state machine
+  static/live.html   Live monitor interface
 tests/
   test_api.py        Core HTTP workflow tests
 examples/            Shortened example JSON
 docs/                Product and engineering source documents
+android/             Android 12+ realtime acquisition prototype
 ```
 
 The current flat module layout is intentional. Split packages only when a
@@ -42,6 +51,12 @@ theracomai-muse --model synthetic --duration 2 --settle-seconds 0
 ```
 
 See [`MANUAL_DEVICE_TEST.md`](MANUAL_DEVICE_TEST.md) before connecting hardware.
+
+To run the browser monitor on its loopback-only default address:
+
+```powershell
+theracomai-eeg-live
+```
 
 ## 3. Verification
 

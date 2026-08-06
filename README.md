@@ -81,6 +81,37 @@ uvicorn app.main:app --reload
 OpenAPI JSON is available at `GET /openapi.json`. Interactive HTML docs are
 disabled so service responses remain JSON-only.
 
+## Live device monitor
+
+The optional local monitor streams Muse or synthetic EEG to a browser. It is
+an engineering test tool and is deliberately separate from the production API:
+
+```powershell
+pip install -e ".[device,test]"
+theracomai-eeg-live
+```
+
+Open `http://127.0.0.1:8001`, select a device, then start streaming. The page
+plots recent channel samples and updates signal quality and normalized band
+power once per second. Raw samples are kept only in browser/server memory and
+are not written to disk.
+
+The **Uji EEG Terpandu** control runs timed eyes-open, eyes-closed, silent
+mental-arithmetic, and recovery stages, then displays average quality,
+artifact fraction, and normalized band power for comparison.
+
+Completed guided trials are saved automatically as JSON under
+`captures/participants/{participant_id}/sessions/{session_id}/trials/`. The
+page lists indexed trials and provides summary, raw, event, window, and AI-ready
+outputs. Raw matrices remain outside SQLite and are protected by SHA-256
+checksums. See [`docs/LABORATORY.md`](docs/LABORATORY.md).
+
+Reprocess a saved raw capture without overwriting previous output:
+
+```powershell
+theracomai-eeg-reprocess --input captures\participants\P001\sessions\S001\trials\T001\raw.json.gz
+```
+
 ## Run with Docker
 
 ```powershell

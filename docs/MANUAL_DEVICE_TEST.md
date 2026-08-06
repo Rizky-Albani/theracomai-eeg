@@ -36,6 +36,37 @@ Expected result:
 - `signal_quality`, normalized band power, ratios, and per-channel features;
 - no raw sample arrays in the printed summary.
 
+### Browser-based live monitor
+
+Start the local-only monitor:
+
+```powershell
+theracomai-eeg-live
+```
+
+Open `http://127.0.0.1:8001`. Select `Synthetic` to validate the interface,
+or select the appropriate Muse protocol and optionally enter its serial number
+or BLE address. The WebSocket transports short raw chunks only to the local
+browser for plotting. It does not persist them, expose them as a downstream
+analysis result, or alter the production HTTP service.
+
+After streaming is stable, **Uji EEG Terpandu** presents a 10-second setup and
+four 30-second stages: eyes-open rest, eyes-closed rest, silent subtraction,
+and eyes-open recovery. The browser averages the live normalized previews for
+each stage and shows a comparison table. These results are technical,
+non-clinical observations; the interface makes no mental-state diagnosis.
+Every completed trial saves a derived JSON summary and a separate compressed
+raw JSON file in the participant/session/trial hierarchy under `captures/`.
+The raw file includes all rows from
+each available BrainFlow preset: EEG, timestamps, IMU (accelerometer and
+gyroscope), and PPG/optical/battery channels when supported. Both downloads
+appear in the interface history. Participant ID and notes are optional.
+The summary records per-preset start and end sample indices for every stage so
+the corresponding raw intervals can be reconstructed later.
+Select **Pakai gel** or **Tanpa gel** before each run when comparing electrode
+contact conditions. Use gel only when it is compatible with the headset and
+sensor materials, and keep every other test condition as similar as possible.
+
 ## 3. Prepare Muse S
 
 1. Charge and turn on the headset.
